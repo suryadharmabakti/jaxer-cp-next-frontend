@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import DevCredits, { getDevelopers } from "./DevCredits";
 
 const nav = [
   { name: "Services", href: "/#services" },
@@ -37,42 +38,31 @@ function JakartaClock() {
   return <span className="tabular-nums">{time || "--:--:--"}</span>;
 }
 
-/** Copyright line; a triple click reveals the developer credit (from NEXT_PUBLIC_DEVELOPER_NAME). */
+/** Copyright line; a quick triple click opens the development team credits. */
 function CopyrightButton() {
-  const [show, setShow] = useState(false);
+  const [open, setOpen] = useState(false);
   const clicks = useRef(0);
   const last = useRef(0);
-  const developer = process.env.NEXT_PUBLIC_DEVELOPER_NAME;
+  const close = useCallback(() => setOpen(false), []);
 
-  useEffect(() => {
-    if (!show) return;
-    const id = setTimeout(() => setShow(false), 4000);
-    return () => clearTimeout(id);
-  }, [show]);
+  const onClick = () => {
+    // count quick successive clicks (works for mouse and touch)
+    const now = Date.now();
+    clicks.current = now - last.current < 500 ? clicks.current + 1 : 1;
+    last.current = now;
+    if (clicks.current >= 3 && getDevelopers().length > 0) {
+      clicks.current = 0;
+      setOpen(true);
+    }
+  };
 
   return (
-    <button
-      type="button"
-      onClick={() => {
-        // count quick successive clicks (works for mouse and touch)
-        const now = Date.now();
-        clicks.current = now - last.current < 500 ? clicks.current + 1 : 1;
-        last.current = now;
-        if (clicks.current >= 3 && developer) {
-          clicks.current = 0;
-          setShow(true);
-        }
-      }}
-      className="cursor-default select-none text-left transition-colors hover:text-white"
-    >
-      {show ? (
-        <span key="dev" className="word-in text-white">
-          Crafted by {developer}
-        </span>
-      ) : (
-        <span>© {new Date().getFullYear()} PT Jaxer Teknologi Indonesia</span>
-      )}
-    </button>
+    <>
+      <button type="button" onClick={onClick} className="cursor-default select-none text-left">
+        © {new Date().getFullYear()} PT Jaxer Teknologi Indonesia
+      </button>
+      {open && <DevCredits onClose={close} />}
+    </>
   );
 }
 
