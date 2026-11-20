@@ -1,143 +1,107 @@
+import Heading from "./Heading";
+import Reveal from "./Reveal";
+
+type Brand = {
+  name: string;
+  logo: string;
+  /** Tile background for the logo; defaults to white. */
+  tile?: string;
+  kind: string;
+  desc: string;
+  url: string;
+  domain: string;
+};
+
+const brands: Brand[] = [
+  {
+    name: "QRUPI",
+    logo: "/img/qrupi.png",
+    kind: "Education platform",
+    desc: "Connects schools, teachers, and parents in one place: lessons, communication, and reports.",
+    url: "https://qrupi.academy/",
+    domain: "qrupi.academy",
+  },
+  {
+    name: "MDN Tech",
+    logo: "/img/MDN.svg",
+    kind: "Hardware & integration",
+    desc: "Enterprise software and hardware integration for organisations that need it to just work.",
+    url: "https://mdnindonesia.co.id/",
+    domain: "mdnindonesia.co.id",
+  },
+  {
+    name: "JAHRIS",
+    logo: "/img/jahris.png",
+    kind: "HR platform",
+    desc: "HR and people management in one system: employee data, attendance, and payroll.",
+    url: "https://jahris.id/",
+    domain: "jahris.id",
+  },
+  {
+    name: "Jaxlab",
+    logo: "/img/jaxlab-white.png",
+    tile: "bg-brand-dark",
+    kind: "Consumer goods",
+    desc: "Premium olive oil and gourmet food, bringing international quality to Indonesian kitchens.",
+    url: "https://jaxlabofficial.id/",
+    domain: "jaxlabofficial.id",
+  },
+];
+
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="py-20">
-      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2
-            data-aos="fade-up"
-            className="text-4xl md:text-5xl font-bold text-gray-800 mb-6"
-          >
-            Our{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-blue-600">
-              Portofolio
-            </span>
-          </h2>
-          <p
-            data-aos="fade-up"
-            data-aos-delay="200"
-            className="text-xl text-gray-600 max-w-3xl mx-auto"
-          >
-            Leading brands under the Jaxer Teknologi Indonesia 
-          </p>
-        </div>
+    <section id="portfolio" className="border-t border-line py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-6">
+        <Heading
+          eyebrow="03 / Portfolio"
+          title="Four brands, one team behind them."
+          intro="Each one started from a real problem we wanted to solve."
+        />
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* QRUPI */}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="0"
-            className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2 text-center h-full flex flex-col"
-          >
-            <div className="w-20 h-20 mx-auto mb-6 bg-white rounded-full ring-1 ring-gray-200 flex items-center justify-center">
-              <img
-                src="img/Qrupi.svg"
-                alt="QRUPI"
-                className="w-12 h-12 object-contain"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-gray-800 mb-4">QRUPI</h3>
-            <div className="flex justify-center gap-2 mb-4">
-              <span className="border border-blue-600 text-blue-600 px-2 py-0.5 rounded-full text-xs">
-                Digitalisasi
-              </span>
-              <span className="border border-blue-600 text-blue-600 px-2 py-0.5 rounded-full text-xs">
-                7 KAIH
-              </span>
-            </div>
-            <p className="text-gray-600 mb-6 text-justify">
-              QRUPI is a digital platform designed to enhance communication and collaboration between schools, teachers, and parents. The platform provides various features to support teaching and learning processes, reporting.
-            </p>
-            <div className="flex justify-center space-x-4 mb-6">
-             
-            </div>
-            <a
-              href="https://www.qrupi.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-600 transition duration-300 inline-block mt-auto"
-            >
-              Visit Website
-            </a>  
-          </div>
+        <ul className="mt-16 border-t border-line">
+          {brands.map((b, i) => (
+            <Reveal as="li" key={b.name} delay={i * 90} className="border-b border-line">
+              <a
+                href={b.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative grid items-center gap-5 overflow-hidden px-4 py-8 md:grid-cols-12 md:gap-6 md:px-6 md:py-10"
+              >
+                {/* blue fill that wipes in from the left on hover */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 origin-left scale-x-0 bg-brand transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-x-100"
+                />
 
-          {/* MDN Tech */}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="200"
-            className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2 text-center h-full flex flex-col"
-          >
-            <div className="w-20 h-20 mx-auto mb-6 bg-white rounded-full ring-1 ring-gray-200 flex items-center justify-center">
-              <img
-                src="img/MDN.svg"
-                alt="MDN Tech"
-                className="w-12 h-12 object-contain"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-gray-800 mb-4">MDN Tech</h3>
-            <div className="flex justify-center gap-2 mb-4">
-              <span className="border border-blue-600 text-blue-600 px-2 py-0.5 rounded-full text-xs">
-                Technology
-              </span>
-              <span className="border border-blue-600 text-blue-600 px-2 py-0.5 rounded-full text-xs">
-                Hardware
-              </span>
-            </div>
-            <p className="text-gray-600 mb-6 text-justify">
-              Advanced technology solutions provider specializing in enterprise
-              software and hardware integration.
-            </p>
-            <div className="flex justify-center space-x-4 mb-6">
-             
-            </div>
-            <a
-              href="https://mdnindonesia.co.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-600 transition duration-300 inline-block mt-auto"
-            >
-              Visit Website
-            </a>
-          </div>
+                <div className="relative flex items-center gap-5 md:col-span-5">
+                  <span className="w-6 font-mono text-xs text-muted transition-colors duration-300 group-hover:text-white/60">
+                    0{i + 1}
+                  </span>
+                  <span className={`flex h-14 w-20 shrink-0 items-center justify-center border border-line p-2 transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 group-hover:border-white ${b.tile ?? "bg-white"}`}>
+                    <img src={b.logo} alt={`${b.name} logo`} className="max-h-full max-w-full object-contain" />
+                  </span>
+                  <span className="text-3xl font-semibold tracking-[-0.025em] text-ink transition-all duration-500 group-hover:translate-x-2 group-hover:text-white md:text-5xl">
+                    {b.name}
+                  </span>
+                </div>
 
-          {/* JAROLIVA */}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="400"
-            className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 transform hover:-translate-y-2 text-center h-full flex flex-col"
-          >
-            <div className="w-20 h-20 mx-auto mb-6 bg-white rounded-full ring-1 ring-gray-200 flex items-center justify-center">
-              <img
-                src="img/JAR.svg"
-                alt="JAROLIVA"
-                className="w-12 h-12 object-contain"
-              />
-            </div>
-            <h3 className="text-2xl font-bold text-blue mb-4">JAROLIVA</h3>
-            <div className="flex justify-center gap-2 mb-4">
-              <span className="border border-blue-600 text-blue-600 px-2 py-0.5 rounded-full text-xs">
-                Olive Oil
-              </span>
-              <span className="border border-blue-600 text-blue-600 px-2 py-0.5 rounded-full text-xs">
-                Health and Beauty
-              </span>
-            </div>
-            <p className="text-gray-600 mb-6 text-justify">
-              Premium olive oil and gourmet food products bringing international
-              quality to Indonesian markets.
-            </p>
-            <div className="flex justify-center space-x-4 mb-6">
-             
-            </div>
-            <a
-              href="https://jaxlab.id/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-600 transition duration-300 inline-block mt-auto"
-            >
-              Visit Website
-            </a>
-          </div>
-        </div>
+                <div className="relative md:col-span-5">
+                  <p className="font-mono text-xs text-brand transition-colors duration-300 group-hover:text-white/70">{b.kind}</p>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-muted transition-colors duration-300 group-hover:text-white/85">
+                    {b.desc}
+                  </p>
+                </div>
+
+                <div className="relative flex items-center justify-between gap-4 md:col-span-2 md:justify-end">
+                  <span className="font-mono text-xs text-muted transition-colors duration-300 group-hover:text-white md:hidden">{b.domain}</span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all duration-500 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-brand">
+                    ↗
+                  </span>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   );

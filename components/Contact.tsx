@@ -1,263 +1,106 @@
 "use client";
+
 import { useState } from "react";
+import Reveal from "./Reveal";
+
+type Status = "idle" | "sending" | "success" | "error";
+
+const inputClass =
+  "w-full border-0 border-b border-white/30 bg-transparent px-0 py-3 text-lg text-white placeholder:text-white/30 outline-none transition-colors focus:border-white";
 
 export default function Contact() {
-  const [status, setStatus] = useState<"success" | "error" | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const form = e.currentTarget as HTMLFormElement;
-    const formData = new FormData(form);
-    const payload = {
-      name: String(formData.get("name") || ""),
-      email: String(formData.get("email") || ""),
-      subject: String(formData.get("subject") || ""),
-      message: String(formData.get("message") || ""),
-      _captcha: "false",
-      _template: "table",
-      _subject: String(formData.get("subject") || "New Message from Website"),
-    };
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    setStatus("sending");
     try {
       const res = await fetch("https://formsubmit.co/ajax/itsupport@jaxergrup.com", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") || ""),
+          email: String(data.get("email") || ""),
+          subject: String(data.get("subject") || ""),
+          message: String(data.get("message") || ""),
+          _captcha: "false",
+          _template: "table",
+          _subject: String(data.get("subject") || "New message from website"),
+        }),
       });
-      if (res.ok) {
-        setStatus("success");
-        form.reset();
-      } else {
-        setStatus("error");
-      }
+      if (!res.ok) throw new Error();
+      setStatus("success");
+      form.reset();
     } catch {
       setStatus("error");
     }
   };
+
   return (
-    <section id="contact" className="py-20">
-      <div className="max-w-7xl mx-auto px-6 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2
-            data-aos="fade-up"
-            className="text-4xl md:text-5xl font-bold text-gray-800 mb-6"
-          >
-            Get in{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-blue-600">
-              Touch
-            </span>
-          </h2>
-          <p
-            data-aos="fade-up"
-            data-aos-delay="200"
-            className="text-xl text-gray-600 max-w-3xl mx-auto"
-          >
-            Have a question or want to work together? We&apos;d love to hear from you.
-          </p>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Info */}
-          <div data-aos="fade-right" className="space-y-8">
-  <div className="bg-white p-8 rounded-2xl shadow-lg">
-    <h3 className="text-2xl font-bold text-gray-800 mb-6">
-      Contact Information
-    </h3>
-
-    <div className="space-y-6">
-      {/* Phone */}
-      <div className="flex items-start space-x-4">
-        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-          <svg
-            className="w-6 h-6 text-blue-600"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3 5a2 2 0 012-2h3l2 5-2 1a11 11 0 005 5l1-2 5 2v3a2 2 0 01-2 2A16 16 0 013 5z"
-            />
-          </svg>
-        </div>
-        <div>
-          <h4 className="text-lg font-semibold text-gray-800">Phone</h4>
-          <p className="text-gray-600">+62 21 21390317</p>
-        </div>
-      </div>
-
-      {/* Email */}
-      <div className="flex items-start space-x-4">
-        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-          <svg
-            className="w-6 h-6 text-blue-600"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"
-            />
-          </svg>
-        </div>
-        <div>
-          <h4 className="text-lg font-semibold text-gray-800">Email</h4>
-          <p className="text-gray-600">itsupport@jaxergrup.com</p>
-        </div>
-      </div>
-
-      {/* Office */}
-      <div className="flex items-start space-x-4">
-        <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-          <svg
-            className="w-6 h-6 text-blue-600"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 11c1.65 0 3-1.35 3-3s-1.35-3-3-3-3 1.35-3 3 1.35 3 3 3z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 21s7-4.5 7-10a7 7 0 10-14 0c0 5.5 7 10 7 10z"
-            />
-          </svg>
-        </div>
-        <div>
-          <h4 className="text-lg font-semibold text-gray-800">Office</h4>
-          <p className="text-gray-600">
-            Jl. Cempaka Putih Tengah XVII No.F33.
-            <br />
-            Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10510
-          </p>
-        </div>
-      </div>
-    </div>
-    </div>
-
-            <div className="bg-white p-2 rounded-2xl shadow-lg overflow-hidden h-[300px]">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4896.365745857295!2d106.86554557585326!3d-6.174107993813293!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f53c7c13a50d%3A0x325b1492c9f2bda5!2sJaxer%20Indonesia!5e1!3m2!1sen!2sid!4v1768980448643!5m2!1sen!2sid"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen={true}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
+    <section id="contact" className="relative overflow-hidden bg-brand py-24 text-white md:py-28">
+      <div className="relative mx-auto max-w-6xl px-6">
+        <div className="grid gap-16 md:grid-cols-12">
+          <Reveal className="md:col-span-5">
+            <p className="eyebrow eyebrow-light">05 / Contact</p>
+            <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.02em] md:text-6xl">
+              Got a project?
+              <br />
+              <span className="text-white/50">Let&apos;s talk.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-white/70">
+              Partnerships, product questions, or a technology project in mind. Send us a
+              note and the right person will get back to you.
+            </p>
+            <div className="mt-12 space-y-5">
+              <div>
+                <p className="font-mono text-xs text-white/60">Email</p>
+                <a href="mailto:itsupport@jaxergrup.com" className="link-line mt-1 inline-block break-all text-xl font-semibold md:text-2xl">
+                  itsupport@jaxergrup.com
+                </a>
+              </div>
+              <div>
+                <p className="font-mono text-xs text-white/60">Phone</p>
+                <a href="tel:+622121390317" className="link-line mt-1 inline-block text-xl font-semibold md:text-2xl">
+                  +62 21 2139 0317
+                </a>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          {/* Contact Form */}
-          <div
-            data-aos="fade-left"
-            className="bg-white p-8 rounded-2xl shadow-lg"
-          >
-            <h3 className="text-2xl font-bold text-gray-800 mb-6">
-              Send us a Message
-            </h3>
-            {status === "success" && (
-              <div className="mb-4 rounded-lg bg-green-100 text-green-700 px-4 py-3">
-                Message sent successfully
-              </div>
-            )}
-            {status === "error" && (
-              <div className="mb-4 rounded-lg bg-red-100 text-red-700 px-4 py-3">
-                Failed to send message. Please try again.
-              </div>
-            )}
-            <form
-              className="space-y-6"
-              onSubmit={handleSubmit}
-            >
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition duration-300"
-                    placeholder="Ringgo"
-                    required
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition duration-300"
-                    placeholder="Ringgo@contoh.com"
-                    required
-                  />
-                </div>
-              </div>
+          <form onSubmit={handleSubmit} className="space-y-8 md:col-span-6 md:col-start-7 md:pt-10">
+            <div className="grid gap-8 sm:grid-cols-2">
+              <label className="block text-sm">
+                <span className="block font-mono text-xs text-white/60">Name</span>
+                <input name="name" required className={inputClass} autoComplete="name" />
+              </label>
+              <label className="block text-sm">
+                <span className="block font-mono text-xs text-white/60">Email</span>
+                <input type="email" name="email" required className={inputClass} autoComplete="email" />
+              </label>
+            </div>
+            <label className="block text-sm">
+              <span className="block font-mono text-xs text-white/60">Subject</span>
+              <input name="subject" required className={inputClass} />
+            </label>
+            <label className="block text-sm">
+              <span className="block font-mono text-xs text-white/60">Message</span>
+              <textarea name="message" rows={3} required className={inputClass} />
+            </label>
 
-              <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition duration-300"
-                  placeholder="Pelaporan"
-                  required
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium text-gray-700 mb-2"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  name="message"
-                  className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition duration-300"
-                  placeholder="Pesan Kamu di sini yaw..."
-                  required
-                ></textarea>
-              </div>
-
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-blue-800 to-blue-600 text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition duration-300"
+                disabled={status === "sending"}
+                className="btn btn-light disabled:opacity-60"
               >
-                Send Message
+                {status === "sending" ? "Sending…" : "Send message"}
               </button>
-            </form>
-          </div>
+              {status === "success" && <p className="text-sm text-emerald-300">Thanks, your message has been sent.</p>}
+              {status === "error" && <p className="text-sm text-red-300">Something went wrong. Please try again or email us directly.</p>}
+            </div>
+          </form>
         </div>
       </div>
     </section>

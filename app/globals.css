@@ -1,59 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #f8fafc;
-  --foreground: #171717;
+@theme {
+  --color-ink: #12131a;
+  --color-muted: #5d6170;
+  --color-line: #e6e7ee;
+  --color-paper: #ffffff;
+  --color-brand: #1414b9;
+  --color-brand-dark: #0b0b6e;
+  --color-brand-50: #f1f2fd;
+  --color-brand-100: #e0e2fb;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, monospace;
 }
 
-/* theme variables are defined in :root for broad compatibility */
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--color-ink); }
+section[id] { scroll-margin-top: 72px; }
+::selection { background: var(--color-brand); color: #fff; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #f8fafc;
-    --foreground: #171717;
-  }
+/* scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
 }
+.reveal.is-in { opacity: 1; transform: none; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
+/* photo strip */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 50s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(-1.5deg); }
 }
+.animate-drift { animation: drift 8s ease-in-out infinite; }
 
-.stat-counter {
-  transition: transform 0.3s ease;
-}
-
-.stat-counter:hover {
-  transform: translateY(-5px);
-}
-
-.floating {
-  animation: floating 3s ease-in-out infinite;
-}
-
-@keyframes floating {
-  0% {
-    transform: translate(0, 0px);
-  }
-  50% {
-    transform: translate(0, 15px);
-  }
-  100% {
-    transform: translate(0, -0px);
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee, .animate-drift { animation: none; }
 }
 
-.gradient-text {
-  background: linear-gradient(to right, #2563eb, #282be4);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+@theme {
+  --color-electric: #2f6bff;
+  --color-sky: #eaf1ff;
 }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
+/* Jaxer chevron motif: parallelogram clipped like the logo strokes */
+.clip-slant { clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%); }
+.clip-corner { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
+
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.4em); }
+  to { opacity: 1; transform: none; }
 }
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.word-in { display: inline-block; animation: word-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+.ticker { animation: ticker 30s linear infinite; }
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.35);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .word-in, .ticker { animation: none; }
+}
+
+/* ---------- Unified components ---------- */
+.clip-corner-sm { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  padding: 0.85rem 1.5rem; font-size: 0.875rem; font-weight: 600;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  transition: background-color .25s, color .25s;
+}
+.btn-primary { background: var(--color-brand); color: #fff; }
+.btn-primary:hover { background: var(--color-brand-dark); }
+.btn-light { background: #fff; color: var(--color-brand-dark); }
+.btn-light:hover { background: var(--color-sky); }
+.btn .arrow { transition: transform .25s; }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.04em;
+  color: var(--color-brand);
+}
+.eyebrow::before {
+  content: ""; width: 1.5rem; height: 0.6rem; background: currentColor;
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
+}
+.eyebrow-light { color: rgb(255 255 255 / 0.75); }
+
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(2.6); opacity: 0 } }
+.dot-live { position: relative; width: .5rem; height: .5rem; border-radius: 999px; background: #22c55e; }
+.dot-live::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; animation: ping-soft 1.8s ease-out infinite; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* line art draws itself */
+@keyframes draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+.draw * { stroke-dasharray: 600; animation: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+
+/* animated underline link */
+.link-line { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s cubic-bezier(.2,.7,.2,1); }
+.link-line:hover { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) { .draw * { animation: none; stroke-dasharray: none; } }
