@@ -23,7 +23,7 @@ export default function Hero() {
             Indonesia, with a team that stays with you after launch.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href="#services" className="btn btn-primary">
+            <a href="#portfolio" className="btn btn-primary">
               See what we build <span className="arrow">→</span>
             </a>
             <a href="#contact" className="text-sm font-semibold text-ink underline decoration-brand/30 decoration-2 underline-offset-8 transition-colors hover:decoration-brand">

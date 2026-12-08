@@ -5,10 +5,10 @@ export type GalleryItem = {
 };
 
 export const galleryItems: GalleryItem[] = [
-  { src: "/img/dir.jpeg", title: "Meeting dengan Direktorat Pendidikan", desc: "Pertemuan dengan Direktorat Pendidikan membahas kolaborasi strategis." },
-  { src: "/img/puspeka.jpg", title: "Audiensi dengan Puspeka", desc: "Audiensi bersama PUSPEKA mengenai program dan dukungan." },
-  { src: "/img/mal.jpeg", title: "Opening Qrupi Malang", desc: "Peluncuran Qrupi di Malang bersama para stakeholder." },
-  { src: "/img/malang.jpg", title: "TOT Malang", desc: "Training of Trainers di Malang untuk peningkatan kapasitas." },
-  { src: "/img/Sosialisasi.jpeg", title: "Sosialisasi", desc: "Training of Trainers di Malang untuk peningkatan kapasitas." },
-  { src: "/img/dar.jpeg", title: "Audiensi dengan Puspeka", desc: "Audiensi bersama PUSPEKA mengenai program dan dukungan." },
+  { src: "/img/dir.jpeg", title: "Meeting with the Directorate of Education", desc: "Discussing a strategic collaboration with the Directorate of Education." },
+  { src: "/img/puspeka.jpg", title: "Audience with PUSPEKA", desc: "Meeting with PUSPEKA about programmes and support." },
+  { src: "/img/mal.jpeg", title: "Qrupi Malang launch", desc: "Launching Qrupi in Malang together with local stakeholders." },
+  { src: "/img/malang.jpg", title: "Training of Trainers, Malang", desc: "Training of Trainers in Malang to build local capacity." },
+  { src: "/img/Sosialisasi.jpeg", title: "Socialisation session", desc: "Introducing our programme to partners and stakeholders." },
+  { src: "/img/dar.jpeg", title: "Audience with PUSPEKA", desc: "Meeting with PUSPEKA about programmes and support." },
 ];

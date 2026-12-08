@@ -4,8 +4,8 @@ import Reveal from "./Reveal";
 type Brand = {
   name: string;
   logo: string;
-  /** Tile background for the logo; defaults to white. */
-  tile?: string;
+  /** Logo width in px, tuned so every mark has roughly the same visual weight. */
+  logoWidth: number;
   kind: string;
   desc: string;
   url: string;
@@ -15,7 +15,8 @@ type Brand = {
 const brands: Brand[] = [
   {
     name: "QRUPI",
-    logo: "/img/qrupi.png",
+    logo: "/img/qrupi-logo.png",
+    logoWidth: 144,
     kind: "Education platform",
     desc: "Connects schools, teachers, and parents in one place: lessons, communication, and reports.",
     url: "https://qrupi.academy/",
@@ -23,7 +24,8 @@ const brands: Brand[] = [
   },
   {
     name: "MDN Tech",
-    logo: "/img/MDN.svg",
+    logo: "/img/mdn-logo.png",
+    logoWidth: 144,
     kind: "Hardware & integration",
     desc: "Enterprise software and hardware integration for organisations that need it to just work.",
     url: "https://mdnindonesia.co.id/",
@@ -31,7 +33,8 @@ const brands: Brand[] = [
   },
   {
     name: "JAHRIS",
-    logo: "/img/jahris.png",
+    logo: "/img/jahris-logo.png",
+    logoWidth: 176,
     kind: "HR platform",
     desc: "HR and people management in one system: employee data, attendance, and payroll.",
     url: "https://jahris.id/",
@@ -39,8 +42,8 @@ const brands: Brand[] = [
   },
   {
     name: "Jaxlab",
-    logo: "/img/jaxlab-white.png",
-    tile: "bg-brand-dark",
+    logo: "/img/jaxlab-logo.png",
+    logoWidth: 204,
     kind: "Consumer goods",
     desc: "Premium olive oil and gourmet food, bringing international quality to Indonesian kitchens.",
     url: "https://jaxlabofficial.id/",
@@ -77,11 +80,13 @@ export default function Portfolio() {
                   <span className="w-6 font-mono text-xs text-muted transition-colors duration-300 group-hover:text-white/60">
                     0{i + 1}
                   </span>
-                  <span className={`flex h-14 w-20 shrink-0 items-center justify-center border border-line p-2 transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105 group-hover:border-white ${b.tile ?? "bg-white"}`}>
-                    <img src={b.logo} alt={`${b.name} logo`} className="max-h-full max-w-full object-contain" />
-                  </span>
-                  <span className="text-3xl font-semibold tracking-[-0.025em] text-ink transition-all duration-500 group-hover:translate-x-2 group-hover:text-white md:text-5xl">
-                    {b.name}
+                  <span className="flex h-20 w-56 shrink-0 justify-start items-center transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105">
+                    <img
+                      src={b.logo}
+                      alt={`${b.name} logo`}
+                      style={{ width: b.logoWidth }}
+                      className="h-auto max-h-full transition-[filter] duration-300 group-hover:brightness-0 group-hover:invert"
+                    />
                   </span>
                 </div>
 

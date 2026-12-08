@@ -36,7 +36,7 @@ export default function Team() {
                   src={encodeURI(p.photo)}
                   alt={p.name}
                   loading="lazy"
-                  className="h-full w-full object-cover object-top grayscale transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
+                  className="h-full w-full object-cover object-top transition md:grayscale duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
                 />
                 <div className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-brand p-5 text-sm leading-relaxed text-white transition-transform duration-500 group-hover:translate-y-0 md:block">
                   {p.desc}
