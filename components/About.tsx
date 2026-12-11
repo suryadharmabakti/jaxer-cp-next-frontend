@@ -17,7 +17,7 @@ const mission = [
 
 export default function About() {
   return (
-    <section id="about" className="border-t border-line py-24 md:py-32">
+    <section id="about" className="border-t border-line py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid items-center gap-16 md:grid-cols-12">
           <div className="relative md:col-span-6">
@@ -25,18 +25,18 @@ export default function About() {
               <div className="clip-corner overflow-hidden">
                 <Parallax speed={-0.06}>
                   <img
-                    src="/img/malang.jpg"
-                    alt="Training of Trainers in Malang"
+                    src="/img/mal.jpeg"
+                    alt="Opening Qrupi Malang"
                     className="aspect-[4/5] w-full scale-110 object-cover"
                   />
                 </Parallax>
               </div>
             </Reveal>
-            <Parallax speed={0.14} className="absolute -bottom-12 -right-4 hidden w-48 md:block">
+            <Parallax speed={0.14} className="absolute -bottom-12 -right-4 hidden w-56 md:block lg:w-72">
               <img
-                src="/img/mal.jpeg"
-                alt="Opening Qrupi Malang"
-                className="aspect-[3/4] w-full border-[6px] border-white object-cover shadow-[0_30px_60px_-20px_rgb(18_19_26/0.35)]"
+                src="/img/malang.webp"
+                alt="Training of Trainers in Malang"
+                className="aspect-[4/3] w-full border-[6px] border-white object-cover shadow-[0_30px_60px_-20px_rgb(18_19_26/0.35)]"
               />
             </Parallax>
             <span className="absolute left-4 top-4 bg-white px-2.5 py-1 font-mono text-[11px] text-ink">
@@ -47,7 +47,7 @@ export default function About() {
           <div className="md:col-span-5 md:col-start-8">
             <Reveal>
               <p className="eyebrow">02 / About</p>
-              <h2 className="mt-5 text-3xl font-semibold leading-[1.1] tracking-[-0.015em] md:text-5xl">
+              <h2 className="mt-5 text-3xl font-semibold leading-[1.1] tracking-[-0.015em] md:text-4xl lg:text-5xl">
                 Technology built in Indonesia, for Indonesia.
               </h2>
             </Reveal>

@@ -39,12 +39,12 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-brand py-24 text-white md:py-28">
+    <section id="contact" className="relative overflow-hidden bg-brand py-20 text-white md:py-28">
       <div className="relative mx-auto max-w-6xl px-6">
         <div className="grid gap-16 md:grid-cols-12">
           <Reveal className="md:col-span-5">
             <p className="eyebrow eyebrow-light">05 / Contact</p>
-            <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.02em] md:text-6xl">
+            <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.02em] lg:text-5xl xl:text-6xl">
               Got a project?
               <br />
               <span className="text-white/50">Let&apos;s talk.</span>
@@ -56,13 +56,13 @@ export default function Contact() {
             <div className="mt-12 space-y-5">
               <div>
                 <p className="font-mono text-xs text-white/60">Email</p>
-                <a href="mailto:itsupport@jaxergrup.com" className="link-line mt-1 inline-block break-all text-xl font-semibold md:text-2xl">
+                <a href="mailto:itsupport@jaxergrup.com" className="link-line mt-1 inline-block text-xl font-semibold md:text-lg lg:text-2xl">
                   itsupport@jaxergrup.com
                 </a>
               </div>
               <div>
                 <p className="font-mono text-xs text-white/60">Phone</p>
-                <a href="tel:+622121390317" className="link-line mt-1 inline-block text-xl font-semibold md:text-2xl">
+                <a href="tel:+622121390317" className="link-line mt-1 inline-block text-xl font-semibold md:text-lg lg:text-2xl">
                   +62 21 2139 0317
                 </a>
               </div>

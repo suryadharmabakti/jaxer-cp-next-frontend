@@ -11,7 +11,7 @@ export default function Hero() {
     <section id="home" className="flex flex-col overflow-hidden bg-white pt-[72px] md:min-h-svh">
       <div className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-6 py-12 md:grid-cols-12 md:gap-8 md:py-10">
         <div className="md:col-span-7">
-          <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink md:text-[4.25rem] lg:text-[5rem]">
+          <h1 className="mt-6 text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink md:text-[3.25rem] lg:text-[4.5rem] xl:text-[5rem]">
             We make technology
             <br />
             that <RotatingWord words={["people", "businesses", "teams", "Indonesia"]} />
@@ -35,9 +35,9 @@ export default function Hero() {
         <div className="order-first flex justify-center md:order-none md:col-span-5 md:justify-end">
           <figure className="w-full max-w-[320px] md:max-w-[500px]">
             <ParticleLogo />
-            <figcaption className="mt-2 flex justify-between font-mono text-[11px] text-muted">
-              <span className="hidden md:inline">↖ move your cursor over the mark</span>
-              <span className="md:hidden">PT Jaxer Teknologi Indonesia</span>
+            <figcaption className="mt-2 flex flex-wrap justify-between gap-x-4 font-mono text-[11px] text-muted">
+              <span className="hidden lg:inline">↖ move your cursor over the mark</span>
+              <span className="lg:hidden">PT Jaxer Teknologi Indonesia</span>
               <span>6.17°S · 106.86°E</span>
             </figcaption>
           </figure>

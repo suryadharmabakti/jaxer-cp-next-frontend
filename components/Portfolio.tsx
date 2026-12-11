@@ -42,7 +42,7 @@ const brands: Brand[] = [
   },
   {
     name: "Jaxlab",
-    logo: "/img/jaxlab-logo.png",
+    logo: "/img/jaxlab-blue.png",
     logoWidth: 204,
     kind: "Consumer goods",
     desc: "Premium olive oil and gourmet food, bringing international quality to Indonesian kitchens.",
@@ -53,7 +53,7 @@ const brands: Brand[] = [
 
 export default function Portfolio() {
   return (
-    <section id="portfolio" className="border-t border-line py-24 md:py-32">
+    <section id="portfolio" className="border-t border-line py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <Heading
           eyebrow="03 / Portfolio"

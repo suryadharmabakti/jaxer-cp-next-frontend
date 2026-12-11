@@ -14,7 +14,7 @@ export default function Heading({ eyebrow, title, intro, light }: Props) {
       <div className="md:col-span-7">
         <p className={`eyebrow ${light ? "eyebrow-light" : ""}`}>{eyebrow}</p>
         <h2
-          className={`mt-5 text-3xl font-semibold leading-[1.1] tracking-[-0.015em] md:text-5xl ${
+          className={`mt-5 text-3xl font-semibold leading-[1.1] tracking-[-0.015em] md:text-4xl lg:text-5xl ${
             light ? "text-white" : "text-ink"
           }`}
         >

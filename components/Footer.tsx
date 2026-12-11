@@ -82,7 +82,7 @@ export default function Footer() {
 
           <div className="col-span-2 md:col-span-3">
             <p className="font-mono text-xs text-white/60">Navigate</p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 md:gap-x-3 lg:gap-x-6 text-sm">
               {nav.map((l) => (
                 <li key={l.name}>
                   <Link href={l.href} className="link-line">
@@ -95,10 +95,10 @@ export default function Footer() {
 
           <div className="col-span-2 md:col-span-3">
             <p className="font-mono text-xs text-white/60">Our brands</p>
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 md:gap-x-3 lg:gap-x-6 text-sm">
               {brands.map((b) => (
                 <li key={b.name}>
-                  <a href={b.href} target="_blank" rel="noopener noreferrer" className="link-line">
+                  <a href={b.href} target="_blank" rel="noopener noreferrer" className="link-line whitespace-nowrap">
                     {b.name} ↗
                   </a>
                 </li>

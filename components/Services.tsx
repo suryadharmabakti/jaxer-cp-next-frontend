@@ -43,7 +43,7 @@ export default function Services() {
   const s = services[active];
 
   return (
-    <section id="services" className="border-t border-line py-24 md:py-32">
+    <section id="services" className="border-t border-line py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6">
         <Heading
           eyebrow="01 / Services"
@@ -67,8 +67,8 @@ export default function Services() {
                   >
                     <span className={`font-mono text-xs transition-colors ${on ? "text-brand" : "text-muted"}`}>0{i + 1}</span>
                     <span
-                      className={`flex-1 text-2xl font-semibold tracking-[-0.015em] transition-all duration-500 md:text-4xl ${
-                        on ? "translate-x-2 text-ink" : "text-ink/30 group-hover:text-ink/60"
+                      className={`flex-1 text-2xl font-semibold tracking-[-0.015em] transition-all duration-500 md:text-2xl lg:text-4xl ${
+                        on ? "translate-x-2 text-ink" : "text-ink/55 group-hover:text-ink/80"
                       }`}
                     >
                       {item.title}
@@ -76,7 +76,16 @@ export default function Services() {
                     <span className={`text-brand transition-all duration-500 ${on ? "opacity-100" : "-translate-x-2 opacity-0"}`}>→</span>
                   </button>
                   <div className={`grid transition-all duration-500 md:hidden ${on ? "grid-rows-[1fr] pb-7" : "grid-rows-[0fr]"}`}>
-                    <p className="overflow-hidden text-sm leading-relaxed text-muted">{item.desc}</p>
+                    <div className="overflow-hidden">
+                      <p className="text-sm leading-relaxed text-muted">{item.desc}</p>
+                      <ul className="mt-4 flex flex-wrap gap-2 font-mono text-xs">
+                        {item.points.map((p) => (
+                          <li key={p} className="border border-brand/20 px-3 py-1.5 text-brand">
+                            {p}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </li>
               );

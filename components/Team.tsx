@@ -5,13 +5,13 @@ const team = [
   {
     name: "Ansari Kadir",
     role: "Chief Executive Officer",
-    photo: "/img/pict.png",
+    photo: "/img/ansari-kadir.webp",
     desc: "Sets the direction of the company, with more than 20 years in technology.",
   },
   {
     name: "Fuad Pratama",
     role: "GM, Business Development",
-    photo: "/img/fuad pratama.png",
+    photo: "/img/fuad-pratama.webp",
     desc: "Leads product development and the partnerships that take it to market.",
   },
   {
@@ -24,7 +24,7 @@ const team = [
 
 export default function Team() {
   return (
-    <section id="team" className="pb-24 pt-8 md:pb-32 md:pt-12">
+    <section id="team" className="pb-20 pt-4 md:pb-28 md:pt-4">
       <div className="mx-auto max-w-6xl px-6">
         <Heading eyebrow="04 / Leadership" title="The people in charge." />
 
@@ -38,16 +38,13 @@ export default function Team() {
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition md:grayscale duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
                 />
-                <div className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-brand p-5 text-sm leading-relaxed text-white transition-transform duration-500 group-hover:translate-y-0 md:block">
-                  {p.desc}
-                </div>
                 <span className="absolute left-4 top-4 bg-white px-2 py-0.5 font-mono text-[11px] text-ink">0{i + 1}</span>
               </div>
-              <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-line pb-4">
+              <div className="mt-5 flex items-baseline justify-between gap-4 md:flex-col md:gap-1 xl:flex-row xl:gap-4 border-b border-line pb-4">
                 <h3 className="text-lg font-semibold">{p.name}</h3>
-                <p className="text-right font-mono text-xs text-brand">{p.role}</p>
+                <p className="text-right font-mono md:text-left xl:text-right text-xs text-brand">{p.role}</p>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted md:hidden">{p.desc}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{p.desc}</p>
             </Reveal>
           ))}
         </div>

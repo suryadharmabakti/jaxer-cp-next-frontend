@@ -37,10 +37,10 @@ export default function Manifesto() {
   }, []);
 
   return (
-    <section className="border-t border-line py-28 md:py-40">
+    <section className="border-t border-line py-20 md:py-28">
       <div ref={ref} className="mx-auto max-w-5xl px-6">
         <p className="eyebrow">Our belief</p>
-        <p className="mt-8 text-3xl font-semibold leading-[1.25] tracking-[-0.015em] md:text-[3.25rem]">
+        <p className="mt-8 text-3xl font-semibold leading-[1.25] tracking-[-0.015em] md:text-[2.75rem] lg:text-[3.25rem]">
           {words.map((w, i) => {
             const on = progress * words.length > i;
             const key = /Indonesia/.test(w);
