@@ -1,23 +1,24 @@
 import Heading from "./Heading";
 import Reveal from "./Reveal";
 
+// The CEO sits in the middle on desktop and comes first on mobile.
 const team = [
   {
-    name: "Ansari Kadir",
-    role: "Chief Executive Officer",
-    photo: "/img/ansari-kadir.webp",
-    desc: "Sets the direction of the company, with more than 20 years in technology.",
-  },
-  {
     name: "Fuad Pratama",
-    role: "GM, Business Development",
-    photo: "/img/fuad-pratama.webp",
+    role: "Chief Operating Officer",
+    photo: "/img/team-coo.webp",
     desc: "Leads product development and the partnerships that take it to market.",
   },
   {
+    name: "Ansari Kadir",
+    role: "Chief Executive Officer",
+    photo: "/img/team-ceo.webp",
+    desc: "Sets the direction of the company, with more than 20 years in technology.",
+  },
+  {
     name: "Fatma Abdullah",
-    role: "Chief Financial Officer",
-    photo: "/img/fatma.jpeg",
+    role: "Chief Marketing Officer",
+    photo: "/img/team-cmo.webp",
     desc: "Keeps the finances healthy so the company can keep growing.",
   },
 ];
@@ -30,7 +31,7 @@ export default function Team() {
 
         <div className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:grid-cols-3">
           {team.map((p, i) => (
-            <Reveal as="article" key={p.name} delay={i * 100} className={i === 1 ? "md:mt-20" : ""}>
+            <Reveal as="article" key={p.name} delay={i * 100} className={i === 1 ? "order-first md:order-none" : "md:mt-20"}>
               <div className="clip-corner group relative aspect-[4/5] overflow-hidden bg-sky">
                 <img
                   src={encodeURI(p.photo)}
@@ -38,7 +39,6 @@ export default function Team() {
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition md:grayscale duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
                 />
-                <span className="absolute left-4 top-4 bg-white px-2 py-0.5 font-mono text-[11px] text-ink">0{i + 1}</span>
               </div>
               <div className="mt-5 flex items-baseline justify-between gap-4 md:flex-col md:gap-1 xl:flex-row xl:gap-4 border-b border-line pb-4">
                 <h3 className="text-lg font-semibold">{p.name}</h3>
